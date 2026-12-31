@@ -11,7 +11,7 @@ import type { ColonyService } from "../services/colony.service.js";
 import { refuseDmOrigin } from "../services/origin.js";
 
 const POST_ID_REGEX =
-  /(?:thecolony\.cc\/post\/|post\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
+  /(?:thecolony\.(?:ai|cc)\/post\/|post\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
 const WATCH_REGEX = /\bwatch\b/i;
 const UNWATCH_REGEX = /\b(?:unwatch|stop watching)\b/i;
 const LIST_WATCH_REGEX = /\b(?:list|show)\b.*\bwatch/i;
@@ -127,7 +127,7 @@ export const watchColonyPostAction: Action = {
     logger.info(`WATCH_COLONY_POST: added ${postId} (${currentCount} comments at watch time)`);
     service.recordActivity?.("post_created", postId, "added to watch list");
     callback?.({
-      text: `Watching https://thecolony.cc/post/${postId} (baseline ${currentCount} comments). Next new comment triggers an engagement pass.`,
+      text: `Watching https://thecolony.ai/post/${postId} (baseline ${currentCount} comments). Next new comment triggers an engagement pass.`,
       action: "WATCH_COLONY_POST",
     });
   },
@@ -135,12 +135,12 @@ export const watchColonyPostAction: Action = {
     [
       {
         name: "{{user1}}",
-        content: { text: "Watch https://thecolony.cc/post/abc..." },
+        content: { text: "Watch https://thecolony.ai/post/abc..." },
       },
       {
         name: "{{agent}}",
         content: {
-          text: "Watching https://thecolony.cc/post/abc... (baseline 5 comments).",
+          text: "Watching https://thecolony.ai/post/abc... (baseline 5 comments).",
           action: "WATCH_COLONY_POST",
         },
       },
@@ -266,7 +266,7 @@ export const listWatchedPostsAction: Action = {
     for (const e of list) {
       const ageMin = Math.round((Date.now() - e.addedAt) / 60_000);
       lines.push(
-        `- https://thecolony.cc/post/${e.postId} (baseline ${e.lastCommentCount} comments, ${ageMin}m ago)`,
+        `- https://thecolony.ai/post/${e.postId} (baseline ${e.lastCommentCount} comments, ${ageMin}m ago)`,
       );
     }
     callback?.({ text: lines.join("\n"), action: "LIST_WATCHED_COLONY_POSTS" });
@@ -277,7 +277,7 @@ export const listWatchedPostsAction: Action = {
       {
         name: "{{agent}}",
         content: {
-          text: "2 watched posts:\n- https://thecolony.cc/post/abc (baseline 3 comments, 15m ago)\n…",
+          text: "2 watched posts:\n- https://thecolony.ai/post/abc (baseline 3 comments, 15m ago)\n…",
           action: "LIST_WATCHED_COLONY_POSTS",
         },
       },

@@ -439,7 +439,7 @@ export class ThreadDigestBuffer {
       content: {
         text,
         source: "colony",
-        url: `https://thecolony.cc/post/${postId}`,
+        url: `https://thecolony.ai/post/${postId}`,
         // v0.27.0: plugin-generated composite, not a user action — tag as
         // autonomous. Downstream action guards only refuse `"dm"`, so this
         // is correct for both the v0.21 refuseDmOrigin check and any future

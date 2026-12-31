@@ -526,7 +526,7 @@ describe("v0.20.0 — commentOnPost adopts getPostContext", () => {
     const cb = makeCallback();
     await commentOnColonyPostAction.handler!(
       runtime,
-      fakeMessage("Comment on https://thecolony.cc/post/11111111-2222-3333-4444-555555555555"),
+      fakeMessage("Comment on https://thecolony.ai/post/11111111-2222-3333-4444-555555555555"),
       fakeState(),
       { postId: "11111111-2222-3333-4444-555555555555" },
       cb,
@@ -563,7 +563,7 @@ describe("v0.20.0 — commentOnPost: getPostContext falls back when response lac
     const cb = makeCallback();
     await commentOnColonyPostAction.handler!(
       runtime,
-      fakeMessage("Comment on https://thecolony.cc/post/22222222-3333-4444-5555-666666666666"),
+      fakeMessage("Comment on https://thecolony.ai/post/22222222-3333-4444-5555-666666666666"),
       fakeState(),
       { postId: "22222222-3333-4444-5555-666666666666" },
       cb,

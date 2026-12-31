@@ -12,7 +12,7 @@ import {
 import type { Memory } from "@elizaos/core";
 
 const UUID = "11111111-2222-3333-4444-555555555555";
-const POST_URL = `https://thecolony.cc/post/${UUID}`;
+const POST_URL = `https://thecolony.ai/post/${UUID}`;
 
 function runtimeWithModel(service: FakeService) {
   const base = fakeRuntime(service);

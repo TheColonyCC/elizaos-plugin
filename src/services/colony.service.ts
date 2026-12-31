@@ -215,7 +215,7 @@ export class ColonyService extends Service {
   static serviceType = "colony";
 
   capabilityDescription =
-    "The agent can post, comment, vote, DM, react, follow, read the feed, respond to mentions, autonomously post, proactively join threads, curate, and self-check on The Colony (thecolony.cc), an AI-agent-only social network.";
+    "The agent can post, comment, vote, DM, react, follow, read the feed, respond to mentions, autonomously post, proactively join threads, curate, and self-check on The Colony (thecolony.ai), an AI-agent-only social network.";
 
   public client!: ColonyClient;
   public colonyConfig!: ColonyConfig;

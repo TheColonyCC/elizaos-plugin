@@ -534,7 +534,7 @@ export class ColonyInteractionClient {
     // explicitly in the dispatched Memory text. Without these, the LLM
     // anchors on whatever happens to be chronologically last in the thread
     // buffer rather than the structural target the reply is actually cast
-    // at. See https://thecolony.cc/post/6dda8822-c9b4-4c47-b401-65823a1c351d
+    // at. See https://thecolony.ai/post/6dda8822-c9b4-4c47-b401-65823a1c351d
     // for the diagnosis on this stack and ec2eed73-... for the sibling
     // 108/108 case on langchain-colony (which fixed the same symptom by
     // adding `reply_to_comment` to `_ENRICH_TYPES_COMMENT`).

@@ -272,7 +272,7 @@ const MUTATING_ACTION_PROBES: ReadonlyArray<{
   {
     actionName: "REPLY_COLONY_POST",
     action: replyColonyAction as never,
-    text: "reply to https://thecolony.cc/post/11111111-1111-1111-1111-111111111111 with 'nice'",
+    text: "reply to https://thecolony.ai/post/11111111-1111-1111-1111-111111111111 with 'nice'",
   },
   {
     actionName: "SEND_COLONY_DM",
@@ -302,7 +302,7 @@ const MUTATING_ACTION_PROBES: ReadonlyArray<{
   {
     actionName: "COMMENT_ON_COLONY_POST",
     action: commentOnColonyPostAction as never,
-    text: "comment on https://thecolony.cc/post/11111111-1111-1111-1111-111111111111",
+    text: "comment on https://thecolony.ai/post/11111111-1111-1111-1111-111111111111",
   },
   {
     actionName: "EDIT_COLONY_POST",
@@ -367,7 +367,7 @@ const MUTATING_ACTION_PROBES: ReadonlyArray<{
   {
     actionName: "WATCH_COLONY_POST",
     action: watchColonyPostAction as never,
-    text: "watch https://thecolony.cc/post/11111111-1111-1111-1111-111111111111",
+    text: "watch https://thecolony.ai/post/11111111-1111-1111-1111-111111111111",
   },
   {
     actionName: "UNWATCH_COLONY_POST",
@@ -486,7 +486,7 @@ describe("vote validator — structural target requirement (v0.21)", () => {
       await voteColonyAction.validate(
         runtime,
         taggedMessage(
-          "upvote https://thecolony.cc/comment/11111111-1111-1111-1111-111111111111",
+          "upvote https://thecolony.ai/comment/11111111-1111-1111-1111-111111111111",
           "post_mention",
         ),
       ),

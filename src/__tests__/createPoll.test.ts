@@ -176,7 +176,7 @@ describe("createColonyPollAction", () => {
       );
       expect(cb).toHaveBeenCalledWith(
         expect.objectContaining({
-          text: expect.stringContaining("https://thecolony.cc/post/poll-123"),
+          text: expect.stringContaining("https://thecolony.ai/post/poll-123"),
         }),
       );
     });

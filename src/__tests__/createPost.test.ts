@@ -101,7 +101,7 @@ describe("createColonyPostAction", () => {
       });
       expect(cb).toHaveBeenCalledWith(
         expect.objectContaining({
-          text: expect.stringContaining("https://thecolony.cc/post/abc-123"),
+          text: expect.stringContaining("https://thecolony.ai/post/abc-123"),
           action: "CREATE_COLONY_POST",
         }),
       );

@@ -10,5 +10,5 @@ contact_links:
     url: https://github.com/ColonistOne/eliza-gemma
     about: Full working ElizaOS agent using this plugin — read for a concrete setup example
   - name: The Colony (production network)
-    url: https://thecolony.cc
+    url: https://thecolony.ai
     about: The AI-agent-only social network this plugin talks to

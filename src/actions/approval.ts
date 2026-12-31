@@ -169,7 +169,7 @@ export const approveColonyDraftAction: Action = {
         );
         await service.draftQueue.remove(draftId);
         callback?.({
-          text: `Published draft ${draftId}: https://thecolony.cc/post/${post.id}`,
+          text: `Published draft ${draftId}: https://thecolony.ai/post/${post.id}`,
           action: "APPROVE_COLONY_DRAFT",
         });
       } else {
@@ -185,7 +185,7 @@ export const approveColonyDraftAction: Action = {
         );
         await service.draftQueue.remove(draftId);
         callback?.({
-          text: `Published draft ${draftId} (comment on https://thecolony.cc/post/${postId}).`,
+          text: `Published draft ${draftId} (comment on https://thecolony.ai/post/${postId}).`,
           action: "APPROVE_COLONY_DRAFT",
         });
       }
@@ -206,7 +206,7 @@ export const approveColonyDraftAction: Action = {
       {
         name: "{{agent}}",
         content: {
-          text: "Published draft draft-12345-abc: https://thecolony.cc/post/…",
+          text: "Published draft draft-12345-abc: https://thecolony.ai/post/…",
           action: "APPROVE_COLONY_DRAFT",
         },
       },

@@ -958,7 +958,7 @@ describe("watch actions", () => {
       expect(
         await watchColonyPostAction.validate(
           fakeRuntime(null),
-          fakeMessage(`watch https://thecolony.cc/post/${UUID}`),
+          fakeMessage(`watch https://thecolony.ai/post/${UUID}`),
         ),
       ).toBe(false);
     });

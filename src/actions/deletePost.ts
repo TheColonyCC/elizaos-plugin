@@ -11,7 +11,7 @@ import type { ColonyService } from "../services/colony.service.js";
 import { refuseDmOrigin } from "../services/origin.js";
 
 const POST_ID_REGEX =
-  /(?:thecolony\.cc\/post\/|post\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
+  /(?:thecolony\.(?:ai|cc)\/post\/|post\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
 const COMMENT_ID_REGEX =
   /(?:comment\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
 const DELETE_REGEX = /\b(?:delete|remove|retract|unpost)\b/i;

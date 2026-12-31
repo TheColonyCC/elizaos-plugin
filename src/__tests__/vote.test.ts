@@ -18,6 +18,16 @@ describe("voteColonyAction", () => {
   });
 
   describe("validate", () => {
+    it.each(["thecolony.ai", "thecolony.cc"])("accepts a post link on %s", async (host) => {
+      const runtime = fakeRuntime(service);
+      expect(
+        await voteColonyAction.validate(
+          runtime,
+          fakeMessage(`upvote https://${host}/post/11111111-1111-1111-1111-111111111111`),
+        ),
+      ).toBe(true);
+    });
+
     it("returns false when service missing", async () => {
       const runtime = fakeRuntime(null);
       expect(await voteColonyAction.validate(runtime, fakeMessage("upvote"))).toBe(false);
@@ -54,7 +64,7 @@ describe("voteColonyAction", () => {
         await voteColonyAction.validate(
           runtime,
           fakeMessage(
-            "upvote https://thecolony.cc/post/11111111-1111-1111-1111-111111111111",
+            "upvote https://thecolony.ai/post/11111111-1111-1111-1111-111111111111",
           ),
         ),
       ).toBe(true);

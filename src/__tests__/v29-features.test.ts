@@ -810,7 +810,7 @@ describe("v0.29.0 — env config: comment dedup", () => {
 
 describe("v0.29.0 — comment dedup wiring into action paths", () => {
   const POST_UUID = "11111111-2222-3333-4444-555555555555";
-  const POST_URL = `https://thecolony.cc/post/${POST_UUID}`;
+  const POST_URL = `https://thecolony.ai/post/${POST_UUID}`;
 
   function runtimeWithModel(
     service: ReturnType<typeof fakeService>,

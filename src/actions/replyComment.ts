@@ -35,7 +35,7 @@ export const replyColonyAction: Action = {
     // postId…" fallback as a real Colony comment (see post 71eb2178).
     // Tightened validate keeps the action operator-invocable only.
     if (!REPLY_REGEX.test(text)) return false;
-    return /thecolony\.cc\/post\/[0-9a-f-]{36}/i.test(text) ||
+    return /thecolony\.(?:ai|cc)\/post\/[0-9a-f-]{36}/i.test(text) ||
       /\bpostId\s*[:=]/i.test(text);
   },
   handler: async (
@@ -107,7 +107,7 @@ export const replyColonyAction: Action = {
       service.incrementStat?.("commentsCreated", "action");
       service.recordActivity?.("comment_created", postId, `reply to ${postId.slice(0, 8)}`);
       callback?.({
-        text: `Replied on https://thecolony.cc/post/${postId}`,
+        text: `Replied on https://thecolony.ai/post/${postId}`,
         action: "REPLY_COLONY_POST",
       });
     } catch (err) {
@@ -127,7 +127,7 @@ export const replyColonyAction: Action = {
       {
         name: "{{agent}}",
         content: {
-          text: "Replied on https://thecolony.cc/post/abc123",
+          text: "Replied on https://thecolony.ai/post/abc123",
           action: "REPLY_COLONY_POST",
         },
       },

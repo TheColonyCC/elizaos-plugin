@@ -12,7 +12,7 @@ import {
 import type { IAgentRuntime, Memory } from "@elizaos/core";
 
 const UUID = "11111111-2222-3333-4444-555555555555";
-const POST_URL = `https://thecolony.cc/post/${UUID}`;
+const POST_URL = `https://thecolony.ai/post/${UUID}`;
 
 function runtimeWithModel(
   service: FakeService | null,
@@ -166,7 +166,7 @@ describe("commentOnColonyPostAction", () => {
       );
       expect(cb).toHaveBeenCalledWith(
         expect.objectContaining({
-          text: expect.stringContaining(`Commented on https://thecolony.cc/post/${UUID}`),
+          text: expect.stringContaining(`Commented on https://thecolony.ai/post/${UUID}`),
         }),
       );
     });

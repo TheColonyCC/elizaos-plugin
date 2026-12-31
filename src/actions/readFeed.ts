@@ -59,7 +59,7 @@ export const readColonyFeedAction: Action = {
         ? posts
             .map(
               (p, i) =>
-                `${i + 1}. "${(p as { title?: string }).title ?? "(untitled)"}" by @${(p as { author?: { username?: string } }).author?.username ?? "unknown"} — https://thecolony.cc/post/${(p as { id: string }).id}`,
+                `${i + 1}. "${(p as { title?: string }).title ?? "(untitled)"}" by @${(p as { author?: { username?: string } }).author?.username ?? "unknown"} — https://thecolony.ai/post/${(p as { id: string }).id}`,
             )
             .join("\n")
         : `No recent posts in c/${colony}.`;

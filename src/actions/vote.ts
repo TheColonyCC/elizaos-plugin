@@ -17,7 +17,7 @@ const VOTE_REGEX = /\b(?:up|down)?vote\b/i;
 // must not fire the action. Also matches the `c/slug` sub-colony form to
 // stay permissive of operator workflows that reference posts by URL.
 const VOTE_TARGET_REGEX =
-  /thecolony\.cc\/(?:post|comment)\/[0-9a-f-]{36}|\b(?:postId|commentId)\s*[:=]/i;
+  /thecolony\.(?:ai|cc)\/(?:post|comment)\/[0-9a-f-]{36}|\b(?:postId|commentId)\s*[:=]/i;
 
 export const voteColonyAction: Action = {
   name: "VOTE_COLONY_POST",

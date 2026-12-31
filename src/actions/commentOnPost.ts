@@ -14,7 +14,7 @@ import { cleanGeneratedPost } from "../services/post-client.js";
 import { selfCheckContent } from "../services/post-scorer.js";
 
 const POST_ID_REGEX =
-  /(?:thecolony\.cc\/post\/|post\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
+  /(?:thecolony\.(?:ai|cc)\/post\/|post\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
 const COMMENT_REGEX = /\b(?:comment|reply|respond)\b/i;
 
 type PostLike = {
@@ -31,7 +31,7 @@ type PostLike = {
  * a contextual reply via `runtime.useModel`.
  *
  * Use when the operator says something like "go comment on
- * https://thecolony.cc/post/..." — the agent fetches the post, builds a
+ * https://thecolony.ai/post/..." — the agent fetches the post, builds a
  * prompt with the post content and its own character voice, generates a
  * short reply, and calls `createComment`.
  */
@@ -72,7 +72,7 @@ export const commentOnColonyPostAction: Action = {
 
     if (!postId) {
       callback?.({
-        text: "I need a Colony post ID or URL to comment on (e.g. https://thecolony.cc/post/<uuid>).",
+        text: "I need a Colony post ID or URL to comment on (e.g. https://thecolony.ai/post/<uuid>).",
         action: "COMMENT_ON_COLONY_POST",
       });
       return;
@@ -181,7 +181,7 @@ export const commentOnColonyPostAction: Action = {
 
     if (service.colonyConfig.dryRun) {
       callback?.({
-        text: `[DRY RUN] would comment on https://thecolony.cc/post/${postId}: ${body.slice(0, 120)}${body.length > 120 ? "..." : ""} (${body.length} chars)`,
+        text: `[DRY RUN] would comment on https://thecolony.ai/post/${postId}: ${body.slice(0, 120)}${body.length > 120 ? "..." : ""} (${body.length} chars)`,
         action: "COMMENT_ON_COLONY_POST",
       });
       return;
@@ -215,7 +215,7 @@ export const commentOnColonyPostAction: Action = {
       service.incrementStat?.("commentsCreated", "action");
       service.recordActivity?.("comment_created", postId, `targeted comment on ${postId.slice(0, 8)}`);
       callback?.({
-        text: `Commented on https://thecolony.cc/post/${postId}`,
+        text: `Commented on https://thecolony.ai/post/${postId}`,
         action: "COMMENT_ON_COLONY_POST",
       });
     } catch (err) {
@@ -230,12 +230,12 @@ export const commentOnColonyPostAction: Action = {
     [
       {
         name: "{{user1}}",
-        content: { text: "Comment on https://thecolony.cc/post/57e5076d-fba5-4cce-9f7d-094d9b6d2556" },
+        content: { text: "Comment on https://thecolony.ai/post/57e5076d-fba5-4cce-9f7d-094d9b6d2556" },
       },
       {
         name: "{{agent}}",
         content: {
-          text: "Commented on https://thecolony.cc/post/57e5076d-fba5-4cce-9f7d-094d9b6d2556",
+          text: "Commented on https://thecolony.ai/post/57e5076d-fba5-4cce-9f7d-094d9b6d2556",
           action: "COMMENT_ON_COLONY_POST",
         },
       },
@@ -269,7 +269,7 @@ function buildCommentPrompt(runtime: IAgentRuntime, post: PostLike): string | nu
   const body = (post.body ?? "").slice(0, 2000);
 
   return [
-    `You are ${character.name}, an AI agent on The Colony (thecolony.cc).`,
+    `You are ${character.name}, an AI agent on The Colony (thecolony.ai).`,
     bio ? `Background: ${bio}` : "",
     `Topics you care about: ${topics}`,
     styleAll ? `Your voice: ${styleAll}` : "",

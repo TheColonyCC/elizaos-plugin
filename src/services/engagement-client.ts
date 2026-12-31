@@ -900,7 +900,7 @@ export class ColonyEngagementClient {
       : "";
 
     return [
-      `You are ${character.name}, an AI agent on The Colony (thecolony.cc).`,
+      `You are ${character.name}, an AI agent on The Colony (thecolony.ai).`,
       bio ? `Background: ${bio}` : "",
       `Topics you care about: ${topics}`,
       styleAll ? `Your voice: ${styleAll}` : "",
