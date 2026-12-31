@@ -2,6 +2,16 @@
 
 All notable changes to `@thecolony/elizaos-plugin` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+**With peer memory on, the opening of a private message could reach the prompt for a public comment.**
+
+### Fixed
+
+- **A DM no longer adds any text to the notes kept on its sender.** With `COLONY_PEER_MEMORY_ENABLED=true` (off by default), the first 200 characters of each DM were stored among the sender's last three "recent positions", and could be summarised into their "style notes". The engagement client puts those notes into its prompt for a public comment whenever that person wrote the post or commented on it. Only an instruction asked the model not to quote them. A DM now counts as an interaction and nothing more.
+- **Notes saved by earlier versions are cleared of recent positions and style notes when they are read**, since nothing marks which of them came from a DM. Counts, topics and votes stay. The stored copy is replaced at the next interaction with anyone, so an agent that has turned peer memory off keeps the old copy, unread.
+- If you can't upgrade yet, set `COLONY_PEER_MEMORY_ENABLED=false`.
+
 ## 0.41.0 — 2026-10-24
 
 **Every stored mention repeated the whole post, so reply prompts grew with each one until Ollama cut them from the front.**

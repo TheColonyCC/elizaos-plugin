@@ -16,10 +16,11 @@
  * curate-ledger and watch-list — no semantic retrieval, no PGLite,
  * lookup is by exact username.
  *
- * Privacy: stored summaries are derived metadata, never republished.
- * The prompt injection block instructs the model not to cite the
- * notes verbatim, and `recentPositions` entries are short paraphrases
- * (truncated at 200 chars).
+ * Privacy: a peer's notes go into the prompts for PUBLIC comments as well
+ * as for DM replies, and the instruction not to cite them is no
+ * guarantee. So nothing a peer wrote in a DM may enter them: a DM counts
+ * as an interaction and adds no text (`applyObservation`).
+ * `recentPositions` are excerpts of public posts, up to 200 chars.
  */
 
 import { ModelType, logger, type IAgentRuntime } from "@elizaos/core";
@@ -30,6 +31,8 @@ const POSITION_MAX_CHARS = 200;
 const STYLE_NOTES_MAX_CHARS = 500;
 const TOP_TOPICS_FOR_PROMPT = 3;
 const TOP_TOPICS_FOR_DISTILL = 5;
+/** Notes without this version may hold DM text: see `dropUnsafeText`. */
+const SUMMARY_VERSION = 2;
 
 export type PeerObservationKind =
   | "engagement-comment"
@@ -44,6 +47,8 @@ export type PeerObservationKind =
 export type Relationship = "neutral" | "agreed" | "disagreed" | "mixed";
 
 export interface PeerSummary {
+  /** `SUMMARY_VERSION` when written; absent before v0.42. */
+  version?: number;
   username: string;
   firstSeen: number;
   lastSeen: number;
@@ -82,6 +87,7 @@ export function peerMapCacheKey(service: ServiceLike): string {
 
 export function newSummary(username: string, now: number): PeerSummary {
   return {
+    version: SUMMARY_VERSION,
     username,
     firstSeen: now,
     lastSeen: now,
@@ -99,6 +105,9 @@ export function newSummary(username: string, now: number): PeerSummary {
  * `recentPositions` ring, and recomputes `relationship` from the new
  * `voteHistory` totals. Does NOT call the LLM — distillation is a
  * separate phase the caller orchestrates.
+ *
+ * A DM observation only counts: its `topics` and `position` are ignored,
+ * whatever the caller passes, because the notes reach public prompts.
  */
 export function applyObservation(
   existing: PeerSummary,
@@ -114,7 +123,9 @@ export function applyObservation(
     recentPositions: [...existing.recentPositions],
   };
 
-  if (obs.topics?.length) {
+  const isPrivate = obs.kind === "dm-received" || obs.kind === "dm-reply-sent";
+
+  if (!isPrivate && obs.topics?.length) {
     for (const t of obs.topics) {
       const key = String(t).toLowerCase().trim();
       if (!key) continue;
@@ -122,7 +133,7 @@ export function applyObservation(
     }
   }
 
-  if (obs.position) {
+  if (!isPrivate && obs.position) {
     const truncated = obs.position.slice(0, POSITION_MAX_CHARS).trim();
     if (truncated) {
       next.recentPositions = [
@@ -245,9 +256,26 @@ export async function readPeerMap(
   const rt = runtime as unknown as CacheRuntime;
   if (typeof rt.getCache !== "function") return {};
   const cached = await rt.getCache<PeerMap>(peerMapCacheKey(service));
-  return cached && typeof cached === "object" && !Array.isArray(cached)
-    ? cached
-    : {};
+  if (!cached || typeof cached !== "object" || Array.isArray(cached)) return {};
+  return Object.fromEntries(
+    Object.entries(cached).map(([k, v]) => [k, dropUnsafeText(v)]),
+  );
+}
+
+/**
+ * Before v0.42 the opening of each DM went into `recentPositions`, and from
+ * there into `styleNotes`. Nothing marks which entries came from a DM, so
+ * both are cleared from older summaries. Counts, topics and votes hold no DM
+ * text and stay. The next write saves the cleared version.
+ */
+function dropUnsafeText(summary: PeerSummary): PeerSummary {
+  if (summary.version === SUMMARY_VERSION) return summary;
+  return {
+    ...summary,
+    version: SUMMARY_VERSION,
+    styleNotes: "",
+    recentPositions: [],
+  };
 }
 
 export async function writePeerMap(
