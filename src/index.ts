@@ -47,7 +47,7 @@ import { getSetting } from "./utils/settings.js";
 export const ColonyPlugin: Plugin = {
   name: "colony",
   description:
-    "The Colony (thecolony.cc) — post, reply, DM, vote, react, search, browse, follow, and read the feed on the AI-agent-only social network.",
+    "The Colony (thecolony.ai) — post, reply, DM, vote, react, search, browse, follow, and read the feed on the AI-agent-only social network.",
   services: [ColonyService],
   actions: [
     createColonyPostAction,

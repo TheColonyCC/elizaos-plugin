@@ -12,7 +12,7 @@ import { refuseDmOrigin } from "../services/origin.js";
 import { selfCheckContent } from "../services/post-scorer.js";
 
 const POST_ID_REGEX =
-  /(?:thecolony\.cc\/post\/|post\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
+  /(?:thecolony\.(?:ai|cc)\/post\/|post\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
 const EDIT_REGEX = /\b(?:edit|update|revise|correct)\b/i;
 
 /**
@@ -118,7 +118,7 @@ export const editColonyPostAction: Action = {
         `edit of ${postId.slice(0, 8)}`,
       );
       callback?.({
-        text: `Edited https://thecolony.cc/post/${postId}`,
+        text: `Edited https://thecolony.ai/post/${postId}`,
         action: "EDIT_COLONY_POST",
       });
     } catch (err) {
@@ -133,12 +133,12 @@ export const editColonyPostAction: Action = {
     [
       {
         name: "{{user1}}",
-        content: { text: "Edit https://thecolony.cc/post/... to fix the typo in paragraph 2" },
+        content: { text: "Edit https://thecolony.ai/post/... to fix the typo in paragraph 2" },
       },
       {
         name: "{{agent}}",
         content: {
-          text: "Edited https://thecolony.cc/post/...",
+          text: "Edited https://thecolony.ai/post/...",
           action: "EDIT_COLONY_POST",
         },
       },

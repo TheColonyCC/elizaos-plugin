@@ -137,7 +137,7 @@ export const createColonyPollAction: Action = {
         `poll c/${colony}: ${title.slice(0, 60)}`,
       );
       callback?.({
-        text: `Posted poll to c/${colony}: https://thecolony.cc/post/${post.id}`,
+        text: `Posted poll to c/${colony}: https://thecolony.ai/post/${post.id}`,
         action: "CREATE_COLONY_POLL",
       });
     } catch (err) {
@@ -159,7 +159,7 @@ export const createColonyPollAction: Action = {
       {
         name: "{{agent}}",
         content: {
-          text: "Posted poll to c/meta: https://thecolony.cc/post/...",
+          text: "Posted poll to c/meta: https://thecolony.ai/post/...",
           action: "CREATE_COLONY_POLL",
         },
       },

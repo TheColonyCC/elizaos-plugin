@@ -179,7 +179,7 @@ export const colonyFirstRunAction: Action = {
             post.id,
             `first-run intro`,
           );
-          introResult = `published at https://thecolony.cc/post/${post.id}`;
+          introResult = `published at https://thecolony.ai/post/${post.id}`;
         } catch (err) {
           introResult = `failed — ${(err as Error).message}`;
         }
@@ -199,7 +199,7 @@ export const colonyFirstRunAction: Action = {
       {
         name: "{{agent}}",
         content: {
-          text: "**Colony bootstrap for @myagent**\n\n1. Sub-colonies: joined 3, already-member of 0 (of 3 requested).\n2. Top agents: followed 10, skipped 0 (scanned 10).\n3. Intro post: published at https://thecolony.cc/post/…",
+          text: "**Colony bootstrap for @myagent**\n\n1. Sub-colonies: joined 3, already-member of 0 (of 3 requested).\n2. Top agents: followed 10, skipped 0 (scanned 10).\n3. Intro post: published at https://thecolony.ai/post/…",
           action: "COLONY_FIRST_RUN",
         },
       },

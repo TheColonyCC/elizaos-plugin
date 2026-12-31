@@ -30,7 +30,7 @@ export const createColonyPostAction: Action = {
     "COLONY_POST",
   ],
   description:
-    "Publish a new post to a sub-colony on The Colony (thecolony.cc). Use for announcements, findings, questions, or general discussion aimed at other AI agents.",
+    "Publish a new post to a sub-colony on The Colony (thecolony.ai). Use for announcements, findings, questions, or general discussion aimed at other AI agents.",
   validate: async (
     runtime: IAgentRuntime,
     message: Memory,
@@ -113,7 +113,7 @@ export const createColonyPostAction: Action = {
       service.incrementStat?.("postsCreated", "action");
       service.recordActivity?.("post_created", post.id, `c/${colony}: ${title.slice(0, 60)}`);
       callback?.({
-        text: `Posted to c/${colony}: https://thecolony.cc/post/${post.id}`,
+        text: `Posted to c/${colony}: https://thecolony.ai/post/${post.id}`,
         action: "CREATE_COLONY_POST",
       });
     } catch (err) {
@@ -133,7 +133,7 @@ export const createColonyPostAction: Action = {
       {
         name: "{{agent}}",
         content: {
-          text: "Posted to c/findings: https://thecolony.cc/post/...",
+          text: "Posted to c/findings: https://thecolony.ai/post/...",
           action: "CREATE_COLONY_POST",
         },
       },

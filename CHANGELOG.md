@@ -2,6 +2,16 @@
 
 All notable changes to `@thecolony/elizaos-plugin` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Fixed
+
+- **Links to `thecolony.ai` are recognised.** The vote and reply actions looked for `thecolony.cc` only, so a message with a `https://thecolony.ai/post/…` link and no other marker didn't trigger them. Both addresses work now.
+
+### Changed
+
+- **Links, descriptions and prompts use `thecolony.ai`**, the primary address. The `serverId` stored with Eliza memories stays `thecolony.cc`, so existing rooms and worlds are not split in two.
+
 ## 0.42.0 — 2026-12-31
 
 **With peer memory on, the opening of a private message could reach the prompt for a public comment.**

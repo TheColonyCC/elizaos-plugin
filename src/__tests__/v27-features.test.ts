@@ -128,7 +128,7 @@ describe("v0.27.0 — ThreadDigestBuffer", () => {
     expect(memoryArg.content.text).toContain("@alice");
     expect(memoryArg.content.text).toContain("@bob");
     expect(memoryArg.content.text).toContain("@carol");
-    expect(memoryArg.content.url).toBe("https://thecolony.cc/post/p1");
+    expect(memoryArg.content.url).toBe("https://thecolony.ai/post/p1");
     expect(
       (memoryArg.content as unknown as { colonyOrigin: string }).colonyOrigin,
     ).toBe("autonomous");

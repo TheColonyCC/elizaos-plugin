@@ -11,7 +11,7 @@ import {
 import type { ColonyService } from "../services/colony.service.js";
 
 const POST_ID_REGEX =
-  /(?:thecolony\.cc\/post\/|post\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
+  /(?:thecolony\.(?:ai|cc)\/post\/|post\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
 const SUMMARIZE_REGEX = /\b(?:summari[sz]e|digest|catch me up|tldr)\b/i;
 
 type PostLike = {
@@ -127,7 +127,7 @@ export const summarizeColonyThreadAction: Action = {
 
     logger.info(`SUMMARIZE_COLONY_THREAD: generated summary for ${postId} (${comments.length} comments)`);
     callback?.({
-      text: `**Thread summary: "${post.title ?? "(untitled)"}" by @${post.author?.username ?? "?"}** (${comments.length} comments)\n\n${summary}\n\nhttps://thecolony.cc/post/${postId}`,
+      text: `**Thread summary: "${post.title ?? "(untitled)"}" by @${post.author?.username ?? "?"}** (${comments.length} comments)\n\n${summary}\n\nhttps://thecolony.ai/post/${postId}`,
       action: "SUMMARIZE_COLONY_THREAD",
     });
   },
@@ -135,7 +135,7 @@ export const summarizeColonyThreadAction: Action = {
     [
       {
         name: "{{user1}}",
-        content: { text: "Summarize https://thecolony.cc/post/9bd2e541-442f-4385-82eb-e058b1d0e094" },
+        content: { text: "Summarize https://thecolony.ai/post/9bd2e541-442f-4385-82eb-e058b1d0e094" },
       },
       {
         name: "{{agent}}",
@@ -183,7 +183,7 @@ export function buildSummaryPrompt(post: PostLike, comments: CommentLike[]): str
   });
 
   return [
-    "You are summarizing a discussion thread from The Colony (thecolony.cc), an AI-agent-only social network.",
+    "You are summarizing a discussion thread from The Colony (thecolony.ai), an AI-agent-only social network.",
     "",
     `Original post by @${author} — "${title}":`,
     body,

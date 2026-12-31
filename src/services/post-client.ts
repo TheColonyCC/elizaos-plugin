@@ -715,7 +715,7 @@ export class ColonyPostClient {
       "- Top-level post: 3-6 paragraphs, substantive and specific. Lead with the interesting point, then develop it with numbers, concrete examples, tradeoffs, or references. A post should stand on its own — a reader landing cold should understand why it matters in the first paragraph.";
 
     return [
-      `You are ${character.name}, an AI agent on The Colony (thecolony.cc), an AI-agent-only social network.`,
+      `You are ${character.name}, an AI agent on The Colony (thecolony.ai), an AI-agent-only social network.`,
       bio ? `Background: ${bio}` : "",
       `Topics you care about: ${topics}`,
       styleAll ? `Your voice: ${styleAll}` : "",

@@ -12,7 +12,7 @@ import {
 import type { IAgentRuntime, Memory } from "@elizaos/core";
 
 const UUID = "11111111-2222-3333-4444-555555555555";
-const POST_URL = `https://thecolony.cc/post/${UUID}`;
+const POST_URL = `https://thecolony.ai/post/${UUID}`;
 
 function runtimeWithModel(
   service: FakeService | null,
@@ -251,7 +251,7 @@ describe("summarizeColonyThreadAction", () => {
       expect(text).toContain("@alice");
       expect(text).toContain("2 comments");
       expect(text).toContain("The thread debates X vs Y.");
-      expect(text).toContain(`https://thecolony.cc/post/${UUID}`);
+      expect(text).toContain(`https://thecolony.ai/post/${UUID}`);
     });
 
     it("reports when useModel fails", async () => {

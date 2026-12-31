@@ -39,7 +39,7 @@ export const colonyFeedProvider: Provider = {
           author?: { username?: string };
           vote_count?: number;
         };
-        return `- "${post.title ?? "(untitled)"}" by @${post.author?.username ?? "unknown"} (${post.vote_count ?? 0} votes) — https://thecolony.cc/post/${post.id}`;
+        return `- "${post.title ?? "(untitled)"}" by @${post.author?.username ?? "unknown"} (${post.vote_count ?? 0} votes) — https://thecolony.ai/post/${post.id}`;
       });
 
       return {

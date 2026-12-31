@@ -78,7 +78,7 @@ export const searchColonyAction: Action = {
             author?: { username?: string };
           };
           lines.push(
-            `- "${post.title ?? "(untitled)"}" by @${post.author?.username ?? "unknown"} — https://thecolony.cc/post/${post.id}`,
+            `- "${post.title ?? "(untitled)"}" by @${post.author?.username ?? "unknown"} — https://thecolony.ai/post/${post.id}`,
           );
         }
       }

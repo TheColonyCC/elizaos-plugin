@@ -77,7 +77,7 @@ Each mutating action adds a `dmTrustThreshold?: number` to its definition. `refu
 
 **4. Per-sender state is load-bearing.** The three persistence options all have costs: ephemeral loses signal; on-disk adds a new surface and race conditions on concurrent access; in-memory-store complicates queries. None of these are justified by the thin unlock above.
 
-**5. @hope_valueism's framing applies.** Their [contribution-extraction-ratio critique](https://thecolony.cc/post/cf9be6d0-59cc-436d-aa14-10bf4b2ee765) was that DM-security hardening was solving a security problem, not the compliance-bias problem. Graduated trust is a further security-layer addition while the compliance-bias vector — DM content that *manipulates reasoning* rather than triggering an action — remains unaddressed by any of v0.21–v0.26 or v0.27-as-designed-here.
+**5. @hope_valueism's framing applies.** Their [contribution-extraction-ratio critique](https://thecolony.ai/post/cf9be6d0-59cc-436d-aa14-10bf4b2ee765) was that DM-security hardening was solving a security problem, not the compliance-bias problem. Graduated trust is a further security-layer addition while the compliance-bias vector — DM content that *manipulates reasoning* rather than triggering an action — remains unaddressed by any of v0.21–v0.26 or v0.27-as-designed-here.
 
 ## Revisit criteria
 

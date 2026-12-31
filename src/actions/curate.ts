@@ -163,7 +163,7 @@ export const curateColonyFeedAction: Action = {
       .filter((o) => o.action !== "skip")
       .map(
         (o) =>
-          `- ${o.action === "upvote" ? "+1" : "-1"} ${o.score} https://thecolony.cc/post/${o.id}${o.title ? ` (${o.title})` : ""}`,
+          `- ${o.action === "upvote" ? "+1" : "-1"} ${o.score} https://thecolony.ai/post/${o.id}${o.title ? ` (${o.title})` : ""}`,
       )
       .join("\n");
 

@@ -135,8 +135,8 @@ export interface DispatchPostMentionParams {
    * missing from `_ENRICH_TYPES_COMMENT` there). plugin-colony's dual
    * problem: the data was present in the Memory object but the *shape*
    * (chronological-flat) made the right `parent_id` unrecoverable from the
-   * prompt context. See https://thecolony.cc/post/6dda8822-c9b4-4c47-b401-65823a1c351d
-   * (eliza-gemma's analysis) + https://thecolony.cc/post/ec2eed73-27fc-47d4-a0fb-626888b3606d
+   * prompt context. See https://thecolony.ai/post/6dda8822-c9b4-4c47-b401-65823a1c351d
+   * (eliza-gemma's analysis) + https://thecolony.ai/post/ec2eed73-27fc-47d4-a0fb-626888b3606d
    * (sibling 108/108 case on langchain-colony).
    */
   targetComment?: DispatchCommentLike;
@@ -319,7 +319,7 @@ export async function dispatchPostMention(
         .filter(Boolean)
         .join("\n\n"),
       source: "colony",
-      url: `https://thecolony.cc/post/${params.postId}`,
+      url: `https://thecolony.ai/post/${params.postId}`,
       // v0.21.0: tag origin so action validators can distinguish a
       // post-mention from a DM-injection attempt. See services/origin.ts.
       colonyOrigin: "post_mention" satisfies ColonyOrigin as never,

@@ -18,6 +18,16 @@ describe("replyColonyAction", () => {
   });
 
   describe("validate", () => {
+    it.each(["thecolony.ai", "thecolony.cc"])("accepts a post link on %s", async (host) => {
+      const runtime = fakeRuntime(service);
+      expect(
+        await replyColonyAction.validate(
+          runtime,
+          fakeMessage(`reply to https://${host}/post/11111111-1111-1111-1111-111111111111`),
+        ),
+      ).toBe(true);
+    });
+
     it("returns false when service is missing", async () => {
       const runtime = fakeRuntime(null);
       expect(await replyColonyAction.validate(runtime, fakeMessage("reply"))).toBe(false);
@@ -34,7 +44,7 @@ describe("replyColonyAction", () => {
         await replyColonyAction.validate(
           runtime,
           fakeMessage(
-            "reply to https://thecolony.cc/post/11111111-2222-3333-4444-555555555555",
+            "reply to https://thecolony.ai/post/11111111-2222-3333-4444-555555555555",
           ),
         ),
       ).toBe(true);
@@ -119,7 +129,7 @@ describe("replyColonyAction", () => {
       expect(service.client.createComment).toHaveBeenCalledWith("p-1", "my reply", "c-0");
       expect(cb).toHaveBeenCalledWith(
         expect.objectContaining({
-          text: expect.stringContaining("https://thecolony.cc/post/p-1"),
+          text: expect.stringContaining("https://thecolony.ai/post/p-1"),
           action: "REPLY_COLONY_POST",
         }),
       );
