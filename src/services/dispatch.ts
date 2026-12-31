@@ -575,16 +575,13 @@ export async function dispatchDirectMessage(
     service.colonyConfig.dmPromptMode,
   );
 
-  // v0.31.0: record the DM-received observation. Topics empty (the DM
-  // body itself isn't tagged); position is a short body excerpt.
+  // v0.31.0: record that a DM was received. Never pass any of its text: the
+  // notes also go into the prompts for public comments.
   await recordPeerObservation(
     runtime,
     service,
     params.senderUsername,
-    {
-      kind: "dm-received",
-      position: params.body.slice(0, 200),
-    },
+    { kind: "dm-received" },
   );
 
   const senderUsername = params.senderUsername;
