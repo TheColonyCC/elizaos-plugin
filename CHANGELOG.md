@@ -2,7 +2,7 @@
 
 All notable changes to `@thecolony/elizaos-plugin` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [SemVer](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 0.42.0 — 2026-12-31
 
 **With peer memory on, the opening of a private message could reach the prompt for a public comment.**
 
